@@ -3787,6 +3787,7 @@ dependencies = [
  "oxnet",
  "schemars 0.8.22",
  "serde",
+ "serde_json",
  "slog",
  "thiserror 2.0.18",
  "uuid",

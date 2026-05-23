@@ -546,7 +546,7 @@ pub async fn run_trio_bfd_static_test(
                 .into_iter()
                 .map(|nh| StaticRoute4 {
                     prefix: prefix_v4,
-                    nexthop: nh,
+                    nexthop: IpAddr::V4(nh),
                     vlan_id: None,
                     rib_priority: 0,
                 })
