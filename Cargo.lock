@@ -115,7 +115,7 @@ checksum = "7f202df86484c868dbad7eaa557ef785d5c66295e41b460ef922eca0723b842c"
 [[package]]
 name = "api_identity"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "omicron-workspace-hack",
  "proc-macro2",
@@ -231,9 +231,9 @@ dependencies = [
 
 [[package]]
 name = "autocfg"
-version = "1.5.0"
+version = "1.5.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+checksum = "f2032f911046de80f0a198e0901378627c33f59ea0ac00e363d481118bd70a53"
 
 [[package]]
 name = "aws-lc-rs"
@@ -347,7 +347,7 @@ dependencies = [
  "anyhow",
  "chrono",
  "clap",
- "iddqd",
+ "iddqd 0.3.18",
  "itertools 0.14.0",
  "lazy_static",
  "libc",
@@ -459,7 +459,7 @@ dependencies = [
 [[package]]
 name = "bootstore"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "bytes",
  "camino",
@@ -488,7 +488,7 @@ dependencies = [
 [[package]]
 name = "bootstrap-agent-lockstep-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "omicron-common",
@@ -523,9 +523,9 @@ dependencies = [
 
 [[package]]
 name = "bumpalo"
-version = "3.20.2"
+version = "3.20.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d20789868f4b01b2f2caec9f5c4e0213b41e3e5702a50157d699ae31ced2fcb"
+checksum = "72f5acc6cb2ba439de613abc23857ec3d78374d8ed5ac84e9d11336e87da8649"
 
 [[package]]
 name = "byte-wrapper"
@@ -769,7 +769,7 @@ checksum = "c8d4a3bb8b1e0c1050499d1815f5ab16d04f0959b233085fb31653fbfc9d98f9"
 [[package]]
 name = "clickhouse-admin-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "clickhouse-admin-types-versions",
  "omicron-workspace-hack",
@@ -778,7 +778,7 @@ dependencies = [
 [[package]]
 name = "clickhouse-admin-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "atomicwrites",
@@ -788,7 +788,7 @@ dependencies = [
  "daft",
  "derive_more",
  "expectorate",
- "iddqd",
+ "iddqd 0.4.2",
  "itertools 0.14.0",
  "omicron-common",
  "omicron-workspace-hack",
@@ -835,7 +835,7 @@ dependencies = [
 [[package]]
 name = "cockroach-admin-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "cockroach-admin-types-versions",
  "omicron-workspace-hack",
@@ -845,7 +845,7 @@ dependencies = [
 [[package]]
 name = "cockroach-admin-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "chrono",
  "csv",
@@ -1640,9 +1640,9 @@ dependencies = [
 
 [[package]]
 name = "drift"
-version = "0.1.4"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d46ae7066bba53a265e8412309dc64739d32c597d688f1938a44c01bd30629e7"
+checksum = "a453bee38ca50a50f5b9dd2a3802e6972020bbff0f0040701b28f002a2490d27"
 dependencies = [
  "anyhow",
  "indexmap 2.14.0",
@@ -1707,9 +1707,9 @@ dependencies = [
 
 [[package]]
 name = "dropshot-api-manager"
-version = "0.7.1"
+version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "be70eb4dae3362c25948bfbe95631d1b523b9bf6d61c70cf9cc18813be56384d"
+checksum = "04789d14d7af239289cf53064f28f3b3e4fbefc0d716ebdb45a2a76d9a59d8a6"
 dependencies = [
  "anyhow",
  "atomicwrites",
@@ -1740,9 +1740,9 @@ dependencies = [
 
 [[package]]
 name = "dropshot-api-manager-types"
-version = "0.7.1"
+version = "0.7.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e55a9d5776911a1f7c44f79eed01417b3b0488878c82acda4e010262be4e6936"
+checksum = "7e89e6f3e5558d7eab06739cbc92b178605f20693715e7640eee6405fd655582"
 dependencies = [
  "anyhow",
  "camino",
@@ -1802,9 +1802,9 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 
 [[package]]
 name = "either"
-version = "1.15.0"
+version = "1.16.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
+checksum = "91622ff5e7162018101f2fea40d6ebf4a78bbe5a49736a2020649edf9693679e"
 
 [[package]]
 name = "elliptic-curve"
@@ -1881,7 +1881,7 @@ dependencies = [
 [[package]]
 name = "ereport-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "dropshot",
  "omicron-uuid-kinds",
@@ -2195,7 +2195,7 @@ dependencies = [
 [[package]]
 name = "gateway-client"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -2220,7 +2220,7 @@ dependencies = [
 [[package]]
 name = "gateway-messages"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/management-gateway-service?rev=0d7a8992f914ad6a5947409048779969bbe80e3d#0d7a8992f914ad6a5947409048779969bbe80e3d"
+source = "git+https://github.com/oxidecomputer/management-gateway-service?rev=745a508cb97b7ca9b4c10ec9592c980eb769b10d#745a508cb97b7ca9b4c10ec9592c980eb769b10d"
 dependencies = [
  "bitflags 2.11.1",
  "hubpack",
@@ -2237,7 +2237,7 @@ dependencies = [
 [[package]]
 name = "gateway-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "gateway-types-versions",
  "omicron-workspace-hack",
@@ -2246,7 +2246,7 @@ dependencies = [
 [[package]]
 name = "gateway-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "daft",
  "dropshot",
@@ -2326,7 +2326,7 @@ dependencies = [
 [[package]]
 name = "gfss"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "digest",
  "omicron-workspace-hack",
@@ -2912,12 +2912,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "616230c7d641ef971a3a5bfcc654c6b7524ab9c9fb665693c6a397dba9a14aca"
 dependencies = [
  "allocator-api2",
+ "equivalent",
+ "foldhash 0.2.0",
+ "hashbrown 0.16.1",
+ "rustc-hash",
+]
+
+[[package]]
+name = "iddqd"
+version = "0.4.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d7721c885a97a7c67bc8645958710f3f43b5e7ad8644ce6f43b188a77f05fda7"
+dependencies = [
+ "allocator-api2",
  "daft",
  "equivalent",
  "foldhash 0.2.0",
  "hashbrown 0.16.1",
  "ref-cast",
- "rustc-hash",
  "schemars 0.8.22",
  "serde_core",
  "serde_json",
@@ -2979,7 +2991,7 @@ dependencies = [
 [[package]]
 name = "illumos-utils"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -2994,7 +3006,7 @@ dependencies = [
  "dropshot",
  "futures",
  "http",
- "iddqd",
+ "iddqd 0.4.2",
  "ipnetwork",
  "itertools 0.14.0",
  "key-manager-types",
@@ -3127,7 +3139,7 @@ dependencies = [
 [[package]]
 name = "internal-dns-resolver"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "futures",
  "hickory-proto 0.25.2",
@@ -3145,7 +3157,7 @@ dependencies = [
 [[package]]
 name = "internal-dns-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3161,7 +3173,7 @@ dependencies = [
 [[package]]
 name = "internal-dns-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "chrono",
@@ -3263,9 +3275,9 @@ checksum = "8f42a60cbdf9a97f5d2305f08a87dc4e09308d1276d28c869c684d7777685682"
 
 [[package]]
 name = "jiff"
-version = "0.2.24"
+version = "0.2.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f00b5dbd620d61dfdcb6007c9c1f6054ebd75319f163d886a9055cec1155073d"
+checksum = "6835eea34fb6321b9b3aa7b685c2b433948c09447e389dc017fdf687d5d11e65"
 dependencies = [
  "jiff-static",
  "jiff-tzdb-platform",
@@ -3278,9 +3290,9 @@ dependencies = [
 
 [[package]]
 name = "jiff-static"
-version = "0.2.24"
+version = "0.2.25"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e000de030ff8022ea1da3f466fbb0f3a809f5e51ed31f6dd931c35181ad8e6d7"
+checksum = "3c22e04db9c58f5136eb1757f3d5c49a7b187f49e52185228cbd2f5acdfcc08c"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3363,9 +3375,9 @@ dependencies = [
 
 [[package]]
 name = "js-sys"
-version = "0.3.98"
+version = "0.3.99"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67df7112613f8bfd9150013a0314e196f4800d3201ae742489d999db2f979f08"
+checksum = "142bc4740e452c1e57ade0cbc129f139c9093e354346f0872ef985f4f5cf5f11"
 dependencies = [
  "cfg-if",
  "futures-util",
@@ -3385,7 +3397,7 @@ dependencies = [
 [[package]]
 name = "key-manager-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "omicron-workspace-hack",
  "secrecy",
@@ -3458,7 +3470,7 @@ source = "git+https://github.com/oxidecomputer/dlpi-sys#a611f32a2374579d25e628b3
 [[package]]
 name = "libfalcon"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/falcon?branch=main#2dcfe294f6ba3fb11fa0e23dd4a03a98eb55af24"
+source = "git+https://github.com/oxidecomputer/falcon?branch=main#26820ec366c1b1cc39f33843d15c25b404836123"
 dependencies = [
  "anstyle",
  "anyhow",
@@ -3506,7 +3518,7 @@ checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 [[package]]
 name = "libnet"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/netadm-sys?branch=main#53f86457e19bf5065ed286c621fb4c7a91891529"
+source = "git+https://github.com/oxidecomputer/netadm-sys?branch=main#ca2cb23e186d8f75dd1f206a7bbe9699758ab12d"
 dependencies = [
  "anyhow",
  "cfg-if",
@@ -3608,9 +3620,9 @@ dependencies = [
 
 [[package]]
 name = "log"
-version = "0.4.29"
+version = "0.4.30"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5e5032e24019045c762d3c0f28f5b6b8bbf38563a65908389bf7978758920897"
+checksum = "616ec5685824bcc94416c6d4a7a446eea774a31efd7062c8480ba6fd06d7a6e5"
 
 [[package]]
 name = "lru-cache"
@@ -4066,11 +4078,11 @@ dependencies = [
 [[package]]
 name = "nexus-client"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "chrono",
  "futures",
- "iddqd",
+ "iddqd 0.4.2",
  "nexus-types",
  "omicron-common",
  "omicron-uuid-kinds",
@@ -4091,7 +4103,7 @@ dependencies = [
 [[package]]
 name = "nexus-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "api_identity",
@@ -4114,7 +4126,7 @@ dependencies = [
  "gateway-types",
  "http",
  "humantime",
- "iddqd",
+ "iddqd 0.4.2",
  "illumos-utils",
  "indent_write",
  "internal-dns-types",
@@ -4165,7 +4177,7 @@ dependencies = [
 [[package]]
 name = "nexus-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "api_identity",
@@ -4264,9 +4276,9 @@ dependencies = [
 
 [[package]]
 name = "num-conv"
-version = "0.2.1"
+version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6673768db2d862beb9b39a78fdcb1a69439615d5794a1be50caa9bc92c81967"
+checksum = "521739c6d2bac4aa25192232afe6841231376b2b26d4d9fae5ecf8ca5772e441"
 
 [[package]]
 name = "num-derive"
@@ -4400,7 +4412,7 @@ dependencies = [
 [[package]]
 name = "omicron-common"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "api_identity",
@@ -4414,7 +4426,8 @@ dependencies = [
  "futures",
  "hex",
  "http",
- "iddqd",
+ "humantime",
+ "iddqd 0.4.2",
  "ipnetwork",
  "itertools 0.14.0",
  "macaddr",
@@ -4447,7 +4460,7 @@ dependencies = [
 [[package]]
 name = "omicron-ledger"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "async-trait",
  "camino",
@@ -4463,7 +4476,7 @@ dependencies = [
 [[package]]
 name = "omicron-passwords"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "argon2",
  "omicron-workspace-hack",
@@ -4478,7 +4491,7 @@ dependencies = [
 [[package]]
 name = "omicron-uuid-kinds"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "daft",
  "newtype-uuid",
@@ -4742,7 +4755,7 @@ dependencies = [
 [[package]]
 name = "oximeter"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4761,7 +4774,7 @@ dependencies = [
 [[package]]
 name = "oximeter-db"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "async-recursion",
@@ -4781,7 +4794,7 @@ dependencies = [
  "gethostname",
  "highway",
  "iana-time-zone",
- "iddqd",
+ "iddqd 0.4.2",
  "indexmap 2.14.0",
  "libc",
  "nom 7.1.3",
@@ -4816,7 +4829,7 @@ dependencies = [
 [[package]]
 name = "oximeter-macro-impl"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "omicron-workspace-hack",
  "proc-macro2",
@@ -4827,7 +4840,7 @@ dependencies = [
 [[package]]
 name = "oximeter-producer"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "chrono",
  "dropshot",
@@ -4852,7 +4865,7 @@ dependencies = [
 [[package]]
 name = "oximeter-producer-api"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "dropshot",
  "omicron-workspace-hack",
@@ -4862,7 +4875,7 @@ dependencies = [
 [[package]]
 name = "oximeter-schema"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "chrono",
@@ -4883,7 +4896,7 @@ dependencies = [
 [[package]]
 name = "oximeter-timeseries-macro"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "omicron-workspace-hack",
  "oximeter-schema",
@@ -4896,7 +4909,7 @@ dependencies = [
 [[package]]
 name = "oximeter-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "omicron-workspace-hack",
  "oximeter-types-versions",
@@ -4905,7 +4918,7 @@ dependencies = [
 [[package]]
 name = "oximeter-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "bytes",
  "chrono",
@@ -4925,7 +4938,7 @@ dependencies = [
 [[package]]
 name = "oxlog"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "camino",
@@ -4954,7 +4967,7 @@ dependencies = [
 [[package]]
 name = "oxql-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "chrono",
@@ -5756,7 +5769,7 @@ dependencies = [
 [[package]]
 name = "protocol"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/lldp#ed02e1a3a96f98107cbbe90f90c7ed1c16edf97d"
+source = "git+https://github.com/oxidecomputer/lldp#54b266174d4de9628bca9c97b0db176e16f12154"
 dependencies = [
  "anyhow",
  "schemars 0.8.22",
@@ -6191,9 +6204,9 @@ checksum = "1e061d1b48cb8d38042de4ae0a7a6401009d6143dc80d2e2d6f31f0bdd6470c7"
 
 [[package]]
 name = "rhai"
-version = "1.24.0"
+version = "1.25.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1f9ef5dabe4c0b43d8f1187dc6beb67b53fe607fff7e30c5eb7f71b814b8c2c1"
+checksum = "5cdc552c1c198f0565e1deb9d85d380caedcc488e6ac3cb6f947c7ae77041e08"
 dependencies = [
  "ahash",
  "bitflags 2.11.1",
@@ -6211,9 +6224,9 @@ dependencies = [
 
 [[package]]
 name = "rhai_codegen"
-version = "3.1.0"
+version = "3.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d4322a2a4e8cf30771dd9f27f7f37ca9ac8fe812dddd811096a98483080dabe6"
+checksum = "3cd3a7535e50bf36857e7be7bec276d334e8c2dfa469c2201226fd01638ea5ca"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -6693,9 +6706,9 @@ dependencies = [
 
 [[package]]
 name = "serde_json"
-version = "1.0.149"
+version = "1.0.150"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "83fc039473c5595ace860d8c4fafa220ff474b3fc6bfdb4293327f1a37e94d86"
+checksum = "e8014e44b4736ed0538adeecded0fce2a272f22dc9578a7eb6b2d9993c74cfb9"
 dependencies = [
  "itoa",
  "memchr",
@@ -6968,7 +6981,7 @@ dependencies = [
 [[package]]
 name = "sled-agent-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -6977,7 +6990,7 @@ dependencies = [
  "camino",
  "chrono",
  "daft",
- "iddqd",
+ "iddqd 0.4.2",
  "omicron-common",
  "omicron-uuid-kinds",
  "omicron-workspace-hack",
@@ -6998,7 +7011,7 @@ dependencies = [
 [[package]]
 name = "sled-agent-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -7007,7 +7020,7 @@ dependencies = [
  "camino",
  "chrono",
  "daft",
- "iddqd",
+ "iddqd 0.4.2",
  "indent_write",
  "ipnetwork",
  "itertools 0.14.0",
@@ -7037,7 +7050,7 @@ dependencies = [
 [[package]]
 name = "sled-hardware-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "daft",
  "omicron-workspace-hack",
@@ -7557,9 +7570,9 @@ checksum = "f764005d11ee5f36500a149ace24e00e3da98b0158b3e2d53a7495660d3f4d60"
 
 [[package]]
 name = "tar"
-version = "0.4.45"
+version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "22692a6476a21fa75fdfc11d452fda482af402c008cdbaf3476414e122040973"
+checksum = "3f6221d9a6003c78398e3b239969f352578258df48c8eb051caadae0015bc840"
 dependencies = [
  "filetime",
  "libc",
@@ -8109,9 +8122,9 @@ dependencies = [
 
 [[package]]
 name = "tower-http"
-version = "0.6.10"
+version = "0.6.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68d6fdd9f81c2819c9a8b0e0cd91660e7746a8e6ea2ba7c6b2b057985f6bcb51"
+checksum = "4cfcf7e2740e6fc6d4d688b4ef00650406bb94adf4731e43c096c3a19fe40840"
 dependencies = [
  "bitflags 2.11.1",
  "bytes",
@@ -8220,7 +8233,7 @@ dependencies = [
 [[package]]
 name = "trust-quorum-protocol"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "bootstore",
  "bytes",
@@ -8232,7 +8245,7 @@ dependencies = [
  "gfss",
  "hex",
  "hkdf",
- "iddqd",
+ "iddqd 0.4.2",
  "omicron-uuid-kinds",
  "omicron-workspace-hack",
  "rand 0.9.4",
@@ -8255,7 +8268,7 @@ dependencies = [
 [[package]]
 name = "trust-quorum-types"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "omicron-workspace-hack",
  "trust-quorum-types-versions",
@@ -8264,13 +8277,13 @@ dependencies = [
 [[package]]
 name = "trust-quorum-types-versions"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "byte-wrapper",
  "daft",
  "derive_more",
  "gfss",
- "iddqd",
+ "iddqd 0.4.2",
  "omicron-uuid-kinds",
  "omicron-workspace-hack",
  "rand 0.9.4",
@@ -8531,7 +8544,7 @@ checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
 [[package]]
 name = "update-engine"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/omicron?branch=main#02147419d0a5868095160d390caa664278ea37c7"
+source = "git+https://github.com/oxidecomputer/omicron?branch=main#985304a607b16191bdc35e0ea87fa522d925b514"
 dependencies = [
  "anyhow",
  "cancel-safe-futures",
@@ -8838,9 +8851,9 @@ checksum = "b8dad83b4f25e74f184f64c43b150b91efe7647395b42289f38e50566d82855b"
 
 [[package]]
 name = "wasm-bindgen"
-version = "0.2.121"
+version = "0.2.122"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "49ace1d07c165b0864824eee619580c4689389afa9dc9ed3a4c75040d82e6790"
+checksum = "3ed04576f974d2b2fba0f38c51dbc5518011e38c36bf1143164be765528fd409"
 dependencies = [
  "cfg-if",
  "once_cell",
@@ -8851,9 +8864,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-futures"
-version = "0.4.71"
+version = "0.4.72"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "96492d0d3ffba25305a7dc88720d250b1401d7edca02cc3bcd50633b424673b8"
+checksum = "9473dbd2991ae90b6291c3c32c30c6187ac49aa32f9905d1cce280ec1e110b0f"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
@@ -8861,9 +8874,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-macro"
-version = "0.2.121"
+version = "0.2.122"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8e68e6f4afd367a562002c05637acb8578ff2dea1943df76afb9e83d177c8578"
+checksum = "916151b09da36bd82f6615cbf3a419e2f0ba23a03c6160e8e92eb6bd4aa1dec6"
 dependencies = [
  "quote",
  "wasm-bindgen-macro-support",
@@ -8871,9 +8884,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-macro-support"
-version = "0.2.121"
+version = "0.2.122"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d95a9ec35c64b2a7cb35d3fead40c4238d0940c86d107136999567a4703259f2"
+checksum = "299047362ccbfce148b67ab7e73349f77748e00c8296f9542adfad2ad82c5c5e"
 dependencies = [
  "bumpalo",
  "proc-macro2",
@@ -8884,9 +8897,9 @@ dependencies = [
 
 [[package]]
 name = "wasm-bindgen-shared"
-version = "0.2.121"
+version = "0.2.122"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c4e0100b01e9f0d03189a92b96772a1fb998639d981193d7dbab487302513441"
+checksum = "9a929b2c61f11ba3e9bc35b50c1f25cb38e0e892c0c231ae2b8cf78d5dad4437"
 dependencies = [
  "unicode-ident",
 ]
@@ -8953,9 +8966,9 @@ dependencies = [
 
 [[package]]
 name = "web-sys"
-version = "0.3.98"
+version = "0.3.99"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4b572dff8bcf38bad0fa19729c89bb5748b2b9b1d8be70cf90df697e3a8f32aa"
+checksum = "6d621441cfc37b84979402712047321980c178f299193a3589d05b99e8763436"
 dependencies = [
  "js-sys",
  "wasm-bindgen",
@@ -9628,7 +9641,7 @@ dependencies = [
 [[package]]
 name = "ztest"
 version = "0.1.0"
-source = "git+https://github.com/oxidecomputer/falcon?branch=main#2dcfe294f6ba3fb11fa0e23dd4a03a98eb55af24"
+source = "git+https://github.com/oxidecomputer/falcon?branch=main#26820ec366c1b1cc39f33843d15c25b404836123"
 dependencies = [
  "anyhow",
  "libnet",
