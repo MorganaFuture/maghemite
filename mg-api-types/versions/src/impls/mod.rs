@@ -5,4 +5,5 @@
 //! Functional code for the latest versions of types.
 
 pub(crate) mod bgp;
+mod common;
 mod rdb;
