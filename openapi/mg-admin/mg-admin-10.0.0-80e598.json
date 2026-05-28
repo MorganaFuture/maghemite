@@ -1938,6 +1938,16 @@
             "format": "uint8",
             "minimum": 0
           },
+          "dscp": {
+            "nullable": true,
+            "description": "DSCP value for BFD UDP packets (0-63). Defaults to CS6 (48) when None.",
+            "default": null,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Dscp"
+              }
+            ]
+          },
           "listen": {
             "description": "Address to listen on for control messages from the peer.",
             "type": "string",
@@ -2289,7 +2299,7 @@
             "nullable": true,
             "type": "integer",
             "format": "uint8",
-            "minimum": 0
+            "minimum": 1
           },
           "multi_exit_discriminator": {
             "nullable": true,
@@ -4041,7 +4051,7 @@
             "nullable": true,
             "type": "integer",
             "format": "uint8",
-            "minimum": 0
+            "minimum": 1
           },
           "multi_exit_discriminator": {
             "nullable": true,
@@ -5513,7 +5523,7 @@
             "nullable": true,
             "type": "integer",
             "format": "uint8",
-            "minimum": 0
+            "minimum": 1
           },
           "multi_exit_discriminator": {
             "nullable": true,
@@ -5697,7 +5707,7 @@
             "nullable": true,
             "type": "integer",
             "format": "uint8",
-            "minimum": 0
+            "minimum": 1
           },
           "multi_exit_discriminator": {
             "nullable": true,

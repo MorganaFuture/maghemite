@@ -54,18 +54,51 @@ pub trait MgAdminApi {
 
     /// Get all the peers and their associated BFD state. Peers are identified by IP
     /// address.
-    #[endpoint { method = GET, path = "/bfd/peers" }]
+    #[endpoint { method = GET,
+        path = "/bfd/peers",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn get_bfd_peers(
         rqctx: RequestContext<Self::Context>,
     ) -> Result<HttpResponseOk<Vec<latest::bfd::BfdPeerInfo>>, HttpError>;
 
     /// Add a new peer to the daemon. A session for the specified peer will start
     /// immediately.
-    #[endpoint { method = PUT, path = "/bfd/peers" }]
+    #[endpoint { method = PUT,
+        path = "/bfd/peers",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn add_bfd_peer(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<latest::bfd::BfdPeerConfig>,
     ) -> Result<HttpResponseUpdatedNoContent, HttpError>;
+
+    #[endpoint {
+        method = GET,
+        path = "/bfd/peers",
+        versions = ..VERSION_IP_HEADERS,
+        operation_id = "get_bfd_peers"
+    }]
+    async fn get_bfd_peers_v1(
+        rqctx: RequestContext<Self::Context>,
+    ) -> Result<HttpResponseOk<Vec<v1::bfd::BfdPeerInfo>>, HttpError> {
+        Self::get_bfd_peers(rqctx)
+            .await
+            .map(|r| r.map(|v| v.into_iter().map(Into::into).collect()))
+    }
+
+    #[endpoint {
+        method = PUT,
+        path = "/bfd/peers",
+        versions = ..VERSION_IP_HEADERS,
+        operation_id = "add_bfd_peer"
+    }]
+    async fn add_bfd_peer_v1(
+        rqctx: RequestContext<Self::Context>,
+        request: TypedBody<v1::bfd::BfdPeerConfig>,
+    ) -> Result<HttpResponseUpdatedNoContent, HttpError> {
+        Self::add_bfd_peer(rqctx, request.map(Into::into)).await
+    }
 
     /// Remove the specified peer from the daemon. The associated peer session will
     /// be stopped immediately.
@@ -104,31 +137,37 @@ pub trait MgAdminApi {
         request: Query<latest::bgp::config::AsnSelector>,
     ) -> Result<HttpResponseUpdatedNoContent, HttpError>;
 
-    // Neighbors ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-    // Latest API (VERSION_IP_HEADERS..) - adds per-neighbor DSCP marking on
-    // top of v8's src_addr/src_port. `delete_neighbor` is unbracketed because
-    // its selector type did not change at v10.
-
-    #[endpoint { method = PUT, path = "/bgp/config/neighbor", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = PUT,
+        path = "/bgp/config/neighbor",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn create_neighbor(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<latest::bgp::config::Neighbor>,
     ) -> Result<HttpResponseUpdatedNoContent, HttpError>;
 
-    #[endpoint { method = GET, path = "/bgp/config/neighbor/{asn}/{peer}", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/neighbor/{asn}/{peer}",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn read_neighbor(
         rqctx: RequestContext<Self::Context>,
         path: Path<latest::bgp::config::NeighborSelector>,
     ) -> Result<HttpResponseOk<latest::bgp::config::Neighbor>, HttpError>;
 
-    #[endpoint { method = GET, path = "/bgp/config/neighbors/{asn}", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/neighbors/{asn}",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn read_neighbors(
         rqctx: RequestContext<Self::Context>,
         path: Path<latest::bgp::config::AsnSelector>,
     ) -> Result<HttpResponseOk<Vec<latest::bgp::config::Neighbor>>, HttpError>;
 
-    #[endpoint { method = POST, path = "/bgp/config/neighbor", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = POST,
+        path = "/bgp/config/neighbor",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn update_neighbor(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<latest::bgp::config::Neighbor>,
@@ -140,11 +179,11 @@ pub trait MgAdminApi {
         path: Path<latest::bgp::config::NeighborSelector>,
     ) -> Result<HttpResponseDeleted, HttpError>;
 
-    // V8 API (VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS) - last shape before
-    // DSCP marking was added. Provided defaults thread requests/responses
-    // through the v8↔v10 conversions.
-
-    #[endpoint { method = PUT, path = "/bgp/config/neighbor", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "create_neighbor" }]
+    #[endpoint { method = PUT,
+        path = "/bgp/config/neighbor",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "create_neighbor"
+    }]
     async fn create_neighbor_v8(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<v8::bgp::config::Neighbor>,
@@ -152,7 +191,11 @@ pub trait MgAdminApi {
         Self::create_neighbor(rqctx, request.map(Into::into)).await
     }
 
-    #[endpoint { method = GET, path = "/bgp/config/neighbor/{asn}/{peer}", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "read_neighbor" }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/neighbor/{asn}/{peer}",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "read_neighbor"
+    }]
     async fn read_neighbor_v8(
         rqctx: RequestContext<Self::Context>,
         path: Path<v5::bgp::config::NeighborSelector>,
@@ -162,7 +205,11 @@ pub trait MgAdminApi {
             .map(|r| r.map(v8::bgp::config::Neighbor::from))
     }
 
-    #[endpoint { method = GET, path = "/bgp/config/neighbors/{asn}", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "read_neighbors" }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/neighbors/{asn}",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "read_neighbors"
+    }]
     async fn read_neighbors_v8(
         rqctx: RequestContext<Self::Context>,
         path: Path<v1::bgp::config::AsnSelector>,
@@ -174,7 +221,11 @@ pub trait MgAdminApi {
         })
     }
 
-    #[endpoint { method = POST, path = "/bgp/config/neighbor", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "update_neighbor" }]
+    #[endpoint { method = POST,
+        path = "/bgp/config/neighbor",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "update_neighbor"
+    }]
     async fn update_neighbor_v8(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<v8::bgp::config::Neighbor>,
@@ -381,9 +432,10 @@ pub trait MgAdminApi {
 
     // Unnumbered neighbors ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-    // Latest API (VERSION_BGP_SRC_ADDR..) - supports src_addr/src_port.
-
-    #[endpoint { method = GET, path = "/bgp/config/unnumbered-neighbors", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/unnumbered-neighbors",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn read_unnumbered_neighbors(
         rqctx: RequestContext<Self::Context>,
         request: Query<latest::bgp::config::AsnSelector>,
@@ -392,13 +444,19 @@ pub trait MgAdminApi {
         HttpError,
     >;
 
-    #[endpoint { method = PUT, path = "/bgp/config/unnumbered-neighbor", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = PUT,
+        path = "/bgp/config/unnumbered-neighbor",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn create_unnumbered_neighbor(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<latest::bgp::config::UnnumberedNeighbor>,
     ) -> Result<HttpResponseUpdatedNoContent, HttpError>;
 
-    #[endpoint { method = GET, path = "/bgp/config/unnumbered-neighbor", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/unnumbered-neighbor",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn read_unnumbered_neighbor(
         rqctx: RequestContext<Self::Context>,
         request: Query<latest::bgp::config::UnnumberedNeighborSelector>,
@@ -407,7 +465,10 @@ pub trait MgAdminApi {
         HttpError,
     >;
 
-    #[endpoint { method = POST, path = "/bgp/config/unnumbered-neighbor", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = POST,
+        path = "/bgp/config/unnumbered-neighbor",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn update_unnumbered_neighbor(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<latest::bgp::config::UnnumberedNeighbor>,
@@ -419,10 +480,11 @@ pub trait MgAdminApi {
         request: Query<latest::bgp::config::UnnumberedNeighborSelector>,
     ) -> Result<HttpResponseDeleted, HttpError>;
 
-    // V8 API (VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS) - last shape before
-    // DSCP marking was added.
-
-    #[endpoint { method = GET, path = "/bgp/config/unnumbered-neighbors", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "read_unnumbered_neighbors" }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/unnumbered-neighbors",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "read_unnumbered_neighbors"
+    }]
     async fn read_unnumbered_neighbors_v8(
         rqctx: RequestContext<Self::Context>,
         request: Query<latest::bgp::config::AsnSelector>,
@@ -441,7 +503,11 @@ pub trait MgAdminApi {
             })
     }
 
-    #[endpoint { method = PUT, path = "/bgp/config/unnumbered-neighbor", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "create_unnumbered_neighbor" }]
+    #[endpoint { method = PUT,
+        path = "/bgp/config/unnumbered-neighbor",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "create_unnumbered_neighbor"
+    }]
     async fn create_unnumbered_neighbor_v8(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<v8::bgp::config::UnnumberedNeighbor>,
@@ -449,7 +515,11 @@ pub trait MgAdminApi {
         Self::create_unnumbered_neighbor(rqctx, request.map(Into::into)).await
     }
 
-    #[endpoint { method = GET, path = "/bgp/config/unnumbered-neighbor", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "read_unnumbered_neighbor" }]
+    #[endpoint { method = GET,
+        path = "/bgp/config/unnumbered-neighbor",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "read_unnumbered_neighbor"
+    }]
     async fn read_unnumbered_neighbor_v8(
         rqctx: RequestContext<Self::Context>,
         request: Query<latest::bgp::config::UnnumberedNeighborSelector>,
@@ -460,7 +530,11 @@ pub trait MgAdminApi {
             .map(|r| r.map(v8::bgp::config::UnnumberedNeighbor::from))
     }
 
-    #[endpoint { method = POST, path = "/bgp/config/unnumbered-neighbor", versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS, operation_id = "update_unnumbered_neighbor" }]
+    #[endpoint { method = POST,
+        path = "/bgp/config/unnumbered-neighbor",
+        versions = VERSION_BGP_SRC_ADDR..VERSION_IP_HEADERS,
+        operation_id = "update_unnumbered_neighbor"
+    }]
     async fn update_unnumbered_neighbor_v8(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<v8::bgp::config::UnnumberedNeighbor>,
@@ -764,9 +838,10 @@ pub trait MgAdminApi {
         HttpError,
     >;
 
-    // Latest API - ApplyRequest with per-neighbor DSCP marking on top of
-    // v8's per-AF policies and src_addr/src_port.
-    #[endpoint { method = POST, path = "/bgp/omicron/apply", versions = VERSION_IP_HEADERS.. }]
+    #[endpoint { method = POST,
+        path = "/bgp/omicron/apply",
+        versions = VERSION_IP_HEADERS..
+    }]
     async fn bgp_apply(
         rqctx: RequestContext<Self::Context>,
         request: TypedBody<latest::bgp::config::ApplyRequest>,
