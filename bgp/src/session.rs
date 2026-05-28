@@ -9,6 +9,7 @@ use crate::{
     config::PeerConfig,
     connection::{
         BgpConnection, BgpConnector, ConnectionDirection, ConnectionId,
+        SocketOption,
     },
     error::{Error, ExpectationMismatch},
     fanout::{Egress, Fanout4, Fanout6},
@@ -48,6 +49,7 @@ use std::{
     collections::{BTreeSet, VecDeque},
     fmt::{self, Display, Formatter},
     net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr},
+    num::NonZeroU8,
     sync::{
         Arc, Mutex, RwLock,
         atomic::{AtomicBool, AtomicU64, Ordering},
@@ -512,6 +514,14 @@ pub enum AdminEvent {
 
     /// Fires when we need to re-send our routes to the peer.
     ReAdvertiseRoutes(Afi),
+
+    /// enforce_first_as was just enabled. Walk the RIB and remove
+    /// paths from this peer that fail the first-AS check.
+    EnforceFirstAsEnabled,
+
+    /// A live socket option (TTL, DSCP) has changed. Apply it
+    /// without resetting the session.
+    SocketOptionChanged(SocketOption),
 }
 
 impl AdminEvent {
@@ -535,6 +545,8 @@ impl AdminEvent {
                 Afi::Ipv4 => "re-advertise routes (ipv4 unicast)",
                 Afi::Ipv6 => "re-advertise routes (ipv6 unicast)",
             },
+            AdminEvent::EnforceFirstAsEnabled => "enforce first-as enabled",
+            AdminEvent::SocketOptionChanged(_) => "socket option changed",
         }
     }
 }
@@ -800,7 +812,7 @@ pub struct SessionInfo {
     /// derived by the system.
     pub bind_addr: Option<SocketAddr>,
     /// Minimum acceptable TTL value for incomming BGP packets.
-    pub min_ttl: Option<u8>,
+    pub min_ttl: Option<NonZeroU8>,
     /// Md5 peer authentication key
     pub md5_auth_key: Option<String>,
     /// Multi-exit discriminator. This an optional attribute that is intended to
@@ -1908,6 +1920,28 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
         Ok(())
     }
 
+    /// Apply TTL/DSCP from current session config to a live connection.
+    /// This is safe to call on any connection — failures are logged but
+    /// do not prevent the connection from being used.
+    fn apply_current_qos(&self, conn: &Arc<Cnx>) {
+        let session = lock!(self.session);
+
+        if let Err(e) =
+            conn.update_socket_option(&SocketOption::MinTtl(session.min_ttl))
+        {
+            session_log_lite!(self, warn,
+                "failed to set TTL: {e}";
+            );
+        }
+        if let Err(e) =
+            conn.update_socket_option(&SocketOption::Dscp(session.dscp))
+        {
+            session_log_lite!(self, warn,
+                "failed to set DSCP: {e}";
+            );
+        }
+    }
+
     /// Remove a connection from the registry
     fn unregister_conn(&self, conn_id: &ConnectionId) {
         // Remove from connection registry
@@ -2330,7 +2364,9 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                     | AdminEvent::ExportPolicyChanged(_)
                     | AdminEvent::CheckerChanged(_)
                     | AdminEvent::SendRouteRefresh(_)
-                    | AdminEvent::ReAdvertiseRoutes(_) => {
+                    | AdminEvent::ReAdvertiseRoutes(_)
+                    | AdminEvent::EnforceFirstAsEnabled
+                    | AdminEvent::SocketOptionChanged(_) => {
                         let title = admin_event.title();
                         session_log_lite!(
                             self,
@@ -2575,7 +2611,9 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                     | AdminEvent::ExportPolicyChanged(_)
                     | AdminEvent::CheckerChanged(_)
                     | AdminEvent::SendRouteRefresh(_)
-                    | AdminEvent::ReAdvertiseRoutes(_) => {
+                    | AdminEvent::ReAdvertiseRoutes(_)
+                    | AdminEvent::EnforceFirstAsEnabled
+                    | AdminEvent::SocketOptionChanged(_) => {
                         let title = admin_event.title();
                         session_log_lite!(
                             self,
@@ -2698,6 +2736,7 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                                 );
                                 return FsmState::Idle;
                             }
+                            self.apply_current_qos(&accepted);
 
                             conn_timer!(&accepted, hold).restart();
 
@@ -2935,7 +2974,9 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                     | AdminEvent::ExportPolicyChanged(_)
                     | AdminEvent::CheckerChanged(_)
                     | AdminEvent::SendRouteRefresh(_)
-                    | AdminEvent::ReAdvertiseRoutes(_) => {
+                    | AdminEvent::ReAdvertiseRoutes(_)
+                    | AdminEvent::EnforceFirstAsEnabled
+                    | AdminEvent::SocketOptionChanged(_) => {
                         let title = admin_event.title();
                         session_log_lite!(
                             self,
@@ -3194,6 +3235,7 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                             );
                             return FsmState::Idle;
                         }
+                        self.apply_current_qos(&accepted);
 
                         conn_timer!(&accepted, hold).restart();
 
@@ -3307,7 +3349,8 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                     | AdminEvent::ExportPolicyChanged(_)
                     | AdminEvent::CheckerChanged(_)
                     | AdminEvent::SendRouteRefresh(_)
-                    | AdminEvent::ReAdvertiseRoutes(_) => {
+                    | AdminEvent::ReAdvertiseRoutes(_)
+                    | AdminEvent::EnforceFirstAsEnabled => {
                         let title = admin_event.title();
                         session_log!(
                             self,
@@ -3316,6 +3359,19 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                             "unexpected admin fsm event {title}, ignoring";
                             "event" => title
                         );
+                        continue;
+                    }
+
+                    AdminEvent::SocketOptionChanged(option) => {
+                        if let Err(e) = conn.update_socket_option(&option) {
+                            session_log!(
+                                self,
+                                error,
+                                conn,
+                                "failed to update socket option: {e}";
+                                "error" => format!("{e}")
+                            );
+                        }
                         continue;
                     }
                 },
@@ -3452,6 +3508,7 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                             self.stop(Some(&new), None, StopReason::IoError);
                             continue;
                         }
+                        self.apply_current_qos(&new);
 
                         conn_timer!(&new, hold).restart();
 
@@ -3883,7 +3940,8 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                 | AdminEvent::CheckerChanged(_)
                 | AdminEvent::ManualStart
                 | AdminEvent::SendRouteRefresh(_)
-                | AdminEvent::ReAdvertiseRoutes(_) => {
+                | AdminEvent::ReAdvertiseRoutes(_)
+                | AdminEvent::EnforceFirstAsEnabled => {
                     let title = admin_event.title();
                     session_log!(
                         self,
@@ -3892,6 +3950,19 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                         "unexpected admin fsm event {title}, ignoring";
                         "event" => title
                     );
+                    FsmState::OpenConfirm(pc)
+                }
+
+                AdminEvent::SocketOptionChanged(option) => {
+                    if let Err(e) = pc.conn.update_socket_option(&option) {
+                        session_log!(
+                            self,
+                            error,
+                            pc.conn,
+                            "failed to update socket option: {e}";
+                            "error" => format!("{e}")
+                        );
+                    }
                     FsmState::OpenConfirm(pc)
                 }
             },
@@ -4244,6 +4315,7 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                         self.stop(Some(&new), None, StopReason::IoError);
                         return FsmState::OpenConfirm(pc);
                     }
+                    self.apply_current_qos(&new);
 
                     conn_timer!(&new, hold).restart();
 
@@ -4408,7 +4480,9 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                     | AdminEvent::CheckerChanged(_)
                     | AdminEvent::ManualStart
                     | AdminEvent::SendRouteRefresh(_)
-                    | AdminEvent::ReAdvertiseRoutes(_) => {
+                    | AdminEvent::ReAdvertiseRoutes(_)
+                    | AdminEvent::EnforceFirstAsEnabled
+                    | AdminEvent::SocketOptionChanged(_) => {
                         let title = admin_event.title();
                         collision_log!(
                             self,
@@ -5258,7 +5332,9 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                     | AdminEvent::CheckerChanged(_)
                     | AdminEvent::ManualStart
                     | AdminEvent::SendRouteRefresh(_)
-                    | AdminEvent::ReAdvertiseRoutes(_) => {
+                    | AdminEvent::ReAdvertiseRoutes(_)
+                    | AdminEvent::EnforceFirstAsEnabled
+                    | AdminEvent::SocketOptionChanged(_) => {
                         let title = admin_event.title();
                         collision_log!(
                             self,
@@ -6467,6 +6543,37 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
                         "unexpected admin fsm event {title}, ignoring";
                         "event" => title
                     );
+                    FsmState::Established(pc)
+                }
+
+                AdminEvent::EnforceFirstAsEnabled => {
+                    let peer_as = lock!(self.session).remote_asn;
+                    if let Some(peer_as) = peer_as {
+                        let peer_id = self.peer_id();
+                        self.db.remove_bgp_peer_paths_where(
+                            &peer_id,
+                            move |props| {
+                                props
+                                    .as_path
+                                    .first()
+                                    .map(|first| *first != peer_as)
+                                    .unwrap_or(true)
+                            },
+                        );
+                    }
+                    FsmState::Established(pc)
+                }
+
+                AdminEvent::SocketOptionChanged(option) => {
+                    if let Err(e) = pc.conn.update_socket_option(&option) {
+                        session_log!(
+                            self,
+                            error,
+                            pc.conn,
+                            "failed to update socket option: {e}";
+                            "error" => format!("{e}")
+                        );
+                    }
                     FsmState::Established(pc)
                 }
             },
@@ -8819,6 +8926,8 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
         let mut readvertise_needed6 = false;
         let mut refresh_needed4 = false;
         let mut refresh_needed6 = false;
+        let mut socket_updates: Vec<SocketOption> = Vec::new();
+        let mut enable_first_as = false;
         let mut current = lock!(self.session);
 
         current.passive_tcp_establishment = info.passive_tcp_establishment;
@@ -8835,7 +8944,7 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
 
         if current.min_ttl != info.min_ttl {
             current.min_ttl = info.min_ttl;
-            reset_needed = true;
+            socket_updates.push(SocketOption::MinTtl(info.min_ttl));
         }
 
         if current.md5_auth_key != info.md5_auth_key {
@@ -8863,10 +8972,14 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
 
         if current.enforce_first_as != info.enforce_first_as {
             current.enforce_first_as = info.enforce_first_as;
-            // XXX: handle more gracefully.
-            //      disabling = send route refresh
-            //      enabling = run rib walker + delete paths failing check
-            reset_needed = true;
+            if info.enforce_first_as {
+                // enabling — RIB walk will happen in established handler
+                enable_first_as = true;
+            } else {
+                // disabling — send route refresh so we re-learn all routes
+                refresh_needed4 = true;
+                refresh_needed6 = true;
+            }
         }
 
         if current.vlan_id != info.vlan_id {
@@ -8876,7 +8989,7 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
 
         if current.dscp != info.dscp {
             current.dscp = info.dscp;
-            reset_needed = true;
+            socket_updates.push(SocketOption::Dscp(info.dscp));
         }
 
         // Update jitter settings (no session reset required)
@@ -8983,6 +9096,18 @@ impl<Cnx: BgpConnection + 'static> SessionRunner<Cnx> {
         if refresh_needed6 {
             self.event_tx
                 .send(FsmEvent::Admin(AdminEvent::SendRouteRefresh(Afi::Ipv6)))
+                .map_err(|e| Error::EventSend(e.to_string()))?;
+        }
+
+        for option in socket_updates {
+            self.event_tx
+                .send(FsmEvent::Admin(AdminEvent::SocketOptionChanged(option)))
+                .map_err(|e| Error::EventSend(e.to_string()))?;
+        }
+
+        if enable_first_as {
+            self.event_tx
+                .send(FsmEvent::Admin(AdminEvent::EnforceFirstAsEnabled))
                 .map_err(|e| Error::EventSend(e.to_string()))?;
         }
 
