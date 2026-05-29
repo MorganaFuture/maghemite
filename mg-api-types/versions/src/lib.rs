@@ -33,7 +33,7 @@ mod impls;
 pub mod latest;
 #[path = "initial/mod.rs"]
 pub mod v1;
-#[path = "ip_headers/mod.rs"]
+#[path = "dscp/mod.rs"]
 pub mod v10;
 #[path = "ipv6_basic/mod.rs"]
 pub mod v2;
